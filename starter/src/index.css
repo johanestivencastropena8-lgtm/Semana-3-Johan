@@ -1,0 +1,193 @@
+/* --- Variables de Color (Paleta Zen) --- */
+:root {
+  --primary-green: #4ade80; /* Verde menta */
+  --dark-green: #166534;
+  --soft-blue: #60a5fa; /* Azul tranquilidad */
+  --accent-purple: #8b5cf6; /* Morado meditación */
+  --bg-body: #f1f5f9;
+  --bg-card: #ffffff;
+  --text-main: #1e293b;
+  --text-muted: #64748b;
+  --danger: #ef4444;
+  --warning: #f59e0b;
+  --shadow: 0 4px 6px -1px rgb(0 0 0 / 0.1), 0 2px 4px -2px rgb(0 0 0 / 0.1);
+  --pulse-color: rgba(74, 222, 128, 0.5);
+}
+
+/* --- Estilos Base --- */
+body {
+  margin: 0;
+  font-family: 'Inter', system-ui, -apple-system, sans-serif;
+  background-color: var(--bg-body);
+  color: var(--text-main);
+  line-height: 1.5;
+}
+
+/* --- Layout Principal --- */
+.dashboard-container {
+  max-width: 1200px;
+  margin: 0 auto;
+  padding: 2rem 1rem;
+  display: grid;
+  grid-template-areas: 
+    "header header"
+    "stats  stats"
+    "list   list";
+  gap: 2rem;
+}
+
+/* --- Header --- */
+.dashboard-header {
+  grid-area: header;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  border-bottom: 2px solid #e2e8f0;
+  padding-bottom: 1rem;
+}
+
+.dashboard-header h1 {
+  font-size: 2rem;
+  margin: 0;
+  color: var(--dark-green);
+}
+
+.dashboard-header p {
+  color: var(--text-muted);
+  font-size: 1rem;
+  margin: 0;
+}
+
+/* --- Cards Genéricos --- */
+.card {
+  background: var(--bg-card);
+  border-radius: 1rem;
+  padding: 1.5rem;
+  box-shadow: var(--shadow);
+  border: 1px solid #e2e8f0;
+}
+
+/* --- StatsCard (Layout) --- */
+.stats-section {
+  grid-area: stats;
+}
+
+.stats-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+  gap: 1.5rem;
+}
+
+.stat-box {
+  background: var(--bg-card);
+  border-radius: 1rem;
+  padding: 1.5rem;
+  box-shadow: var(--shadow);
+  border: 1px solid #e2e8f0;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+}
+
+.stat-number {
+  font-size: 2.5rem;
+  font-weight: bold;
+  color: var(--dark-green);
+}
+
+.stat-label {
+  font-size: 0.9rem;
+  color: var(--text-muted);
+}
+
+/* --- RealTimeIndicator (Polling) --- */
+.live-indicator {
+  display: flex;
+  align-items: center;
+  gap: 1rem;
+}
+
+.live-badge {
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+  font-size: 0.8rem;
+  color: #166534;
+  background: #dcfce7;
+  padding: 0.25rem 0.75rem;
+  border-radius: 1rem;
+  font-weight: bold;
+}
+
+.status-number {
+  font-size: 1.25rem;
+  font-weight: bold;
+  color: var(--primary-green);
+}
+
+.timestamp {
+  font-size: 0.8rem;
+  color: var(--text-muted);
+}
+
+/* --- Punto Pulsante (Punto en vivo) --- */
+.status-dot-pulse {
+  width: 12px;
+  height: 12px;
+  background-color: var(--primary-green);
+  border-radius: 50%;
+  animation: pulse 1.5s infinite;
+}
+
+@keyframes pulse {
+  0% { box-shadow: 0 0 0 0 var(--pulse-color); }
+  70% { box-shadow: 0 0 0 10px rgba(74, 222, 128, 0); }
+  100% { box-shadow: 0 0 0 0 rgba(74, 222, 128, 0); }
+}
+
+/* --- ItemList (Carga inicial) --- */
+.main-content {
+  grid-area: list;
+}
+
+.grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(280px, 1fr));
+  gap: 1rem;
+}
+
+.item-row {
+  background: #f8fafc;
+  border-radius: 0.5rem;
+  padding: 1rem;
+  border: 1px solid #e2e8f0;
+}
+
+/* --- Estados de Carga y Error (Feedback Visual) --- */
+.loading {
+  text-align: center;
+  color: var(--text-muted);
+  font-size: 1.2rem;
+  padding: 2rem;
+}
+
+.error {
+  text-align: center;
+  color: var(--danger);
+  font-size: 1.2rem;
+  padding: 2rem;
+  background: #fee2e2;
+  border-radius: 0.5rem;
+}
+
+/* --- Responsive --- */
+@media (max-width: 600px) {
+  .dashboard-container {
+    grid-template-areas: 
+      "header header"
+      "stats  stats"
+      "list   list";
+  }
+  .dashboard-header { flex-direction: column; align-items: flex-start; gap: 1rem; }
+}
